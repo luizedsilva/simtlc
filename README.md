@@ -19,7 +19,7 @@ próprio livro.
 | Árvore sintática da linguagem Simples | | a fazer |
 | Máquina de Turing | `mt/` | pronto |
 | Máquina Virtual Simples (MVS) | `mvs/` | pronto |
-| Árvore de ativação e pilha de execução | | a fazer |
+| Árvore de ativação e pilha de execução | `ativacao/` | pronto |
 
 ## Organização
 
@@ -35,6 +35,8 @@ próprio livro.
 | `lib/mt.js` | Máquina de Turing: algoritmos (`SimTLC.mt`) e interface. |
 | `lib/mvs.js` | Máquina Virtual Simples: montador, interpretador (`SimTLC.mvs`) e interface. |
 | `mvs/index.html` | Página avulsa da MVS (`?ex=soma`, `leia`, `enquanto`, `somatudo`, `fatorial`). |
+| `lib/ativacao.js` | Árvore de ativação: programas instrumentados (`SimTLC.ativacao`) e interface. |
+| `ativacao/index.html` | Página avulsa da árvore de ativação (`?programa=fibonacci&entrada=5`). |
 | `mt/index.html` | Página avulsa da máquina de Turing (`?ex=0n1n`, `palindromo`, `soma`, `w.w`). |
 | `lib/pagina.css` | Estilo das páginas avulsas. |
 | `er-af/index.html` | Página avulsa do simulador ER → AF (aceita `?er=(a|b)*abb`). |
@@ -125,6 +127,20 @@ capítulo 8 (`CRVL ARZL CREL CREG CRVI ARMI SVCP ENSP RTSP`), além de `CMDG`, `
 endereço de retorno e o `d` anterior de cada ativação.
 
 Opções: `data-entrada` (valores para `LEIA`) e `data-limite` (padrão 100000).
+
+## Árvore de ativação
+
+O simulador executa um programa recursivo, registra cada chamada e cada retorno e
+mostra, passo a passo, a árvore de ativação (finalizadas, suspensas na pilha, a ativa
+e as futuras, pontilhadas, como na figura do capítulo 8), a pilha de registros de
+ativação com parâmetros e variáveis locais e o rastro “Entra no / Sai do” do livro.
+
+Programas: `quicksort` (o do livro, com `partition`), `fatorial`, `fibonacci` e
+`hanoi`. O texto do elemento (ou `data-entrada`) é a entrada: o vetor do Quicksort
+ou o valor de n.
+
+Opções: `data-programa`, `data-entrada` e `data-passo` (número do passo inicial ou
+`fim`).
 
 ## Embutir numa página
 

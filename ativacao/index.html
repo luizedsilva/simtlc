@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Árvore de ativação — simtlc</title>
+  <link rel="stylesheet" href="../lib/simtlc.css">
+  <link rel="stylesheet" href="../lib/pagina.css">
+</head>
+<body>
+  <header class="pagina-topo">
+    <h1>Árvore de ativação e pilha de execução</h1>
+    <p>Acompanhe as chamadas e os retornos de um programa recursivo: a árvore de ativação, a pilha de registros de ativação e o rastro da execução.</p>
+  </header>
+  <main class="pagina-main">
+    <div id="sim" class="simtlc" data-sim="ativacao" data-layout="page"></div>
+    <section class="pagina-ajuda">
+      <h2>Como usar</h2>
+      <ul>
+        <li>Escolha o programa e a entrada. O Quicksort é o do capítulo 8, com o vetor do livro; também há fatorial, Fibonacci e Torres de Hanói.</li>
+        <li>Cada passo é um evento: uma chamada (o registro de ativação é empilhado) ou um retorno (o registro é desempilhado). ◀ ▶ avançam e voltam; ⏵ executa com animação.</li>
+        <li>Na árvore, as ativações finalizadas ficam em verde, as suspensas na pilha em azul, a ativa em amarelo e as que ainda não ocorreram aparecem pontilhadas. As chamadas seguem a pré-ordem da árvore e os retornos, a pós-ordem.</li>
+        <li>A pilha mostra os registros vivos, com o topo em cima, e os parâmetros e variáveis locais de cada ativação. O rastro reproduz a saída “Entra no / Sai do” do livro; clique numa linha para ir a ela.</li>
+      </ul>
+    </section>
+  </main>
+  <footer class="pagina-rodape">
+    <a href="../">simtlc</a> · simuladores do livro <a href="https://luizedsilva.github.io/livro-tlc/">Teoria de Linguagens e Compiladores</a>
+  </footer>
+  <script src="../lib/simtlc.js"></script>
+  <script src="../lib/ativacao.js"></script>
+  <script>
+    const sim = document.getElementById("sim");
+    const q = new URLSearchParams(location.search);
+    if (q.get("programa")) sim.dataset.programa = q.get("programa");
+    if (q.get("entrada")) sim.dataset.entrada = q.get("entrada");
+    SimTLC.mount(sim);
+  </script>
+</body>
+</html>
