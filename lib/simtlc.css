@@ -362,3 +362,34 @@
 .simtlc-svg g.simtlc-edge-on path { stroke: #d1242f; stroke-width: 2.4; }
 .simtlc-svg g.simtlc-edge-on polygon { fill: #d1242f; stroke: #d1242f; }
 .simtlc-svg g.simtlc-edge-on text { fill: #d1242f; font-weight: 700; }
+
+/* ---------- MVS ---------- */
+.simtlc-mvs-regs { display: flex; flex-wrap: wrap; gap: 0.5em 1em; align-items: center; margin-bottom: 0.3em; }
+.simtlc-mvs-reg { border: 1px solid var(--simtlc-border); border-radius: 4px; padding: 0.1em 0.55em; background: #fff; }
+.simtlc-mvs-ri { border-color: #0969da; }
+.simtlc-mvs-rs { border-color: #1a7f37; }
+.simtlc-mvs-rd { border-color: #8250df; }
+.simtlc-mvs-steps { color: var(--simtlc-muted); font-size: 0.85em; font-family: inherit; }
+.simtlc-mvs-msg { min-height: 1.4em; font-size: 0.92em; margin: 0.2em 0 0.4em; }
+.simtlc-mvs-msg.simtlc-ok { color: #1a7f37; font-weight: 600; }
+.simtlc-mvs-msg.simtlc-no { color: var(--simtlc-error); font-weight: 600; }
+.simtlc-mvs-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 0.8em; }
+@media (max-width: 30em) { .simtlc-mvs-grid { grid-template-columns: 1fr; } }
+.simtlc-mvs-title { font-size: 0.8em; font-weight: 700; color: var(--simtlc-muted); margin: 0.3em 0 0.2em; text-transform: uppercase; letter-spacing: 0.03em; }
+.simtlc-mvs-list { max-height: 19em; overflow: auto; border: 1px solid var(--simtlc-border); border-radius: 4px; background: #fff; position: relative; }
+.simtlc .simtlc-mvs-table { border-collapse: collapse; width: 100%; font-family: var(--simtlc-mono, ui-monospace, monospace); font-size: 0.85em; margin: 0; }
+.simtlc .simtlc-mvs-table th { position: sticky; top: 0; background: #f6f8fa; font-weight: 600; text-align: left; padding: 0.15em 0.5em; border-bottom: 1px solid var(--simtlc-border); color: var(--simtlc-muted); z-index: 1; }
+.simtlc .simtlc-mvs-table td { padding: 0.08em 0.5em; border: 0; white-space: nowrap; }
+.simtlc .simtlc-mvs-table td.simtlc-mvs-addr { color: var(--simtlc-muted); text-align: right; width: 2.5em; }
+.simtlc .simtlc-mvs-table td.simtlc-mvs-dest,
+.simtlc .simtlc-mvs-table td.simtlc-mvs-tag { color: var(--simtlc-muted); font-size: 0.9em; }
+.simtlc .simtlc-mvs-p tr.simtlc-mvs-done td { background: #eef6ff; }
+.simtlc .simtlc-mvs-p tr.simtlc-mvs-next td { background: var(--simtlc-on); font-weight: 700; }
+.simtlc .simtlc-mvs-m tr.simtlc-mvs-frame td { background: #f6f0ff; }
+.simtlc .simtlc-mvs-m tr.simtlc-mvs-r td { background: #eef6ff; }
+.simtlc .simtlc-mvs-m tr.simtlc-mvs-w td { background: #dafbe1; font-weight: 700; }
+.simtlc .simtlc-mvs-m tr.simtlc-mvs-top td { border-top: 2px solid #1a7f37; }
+.simtlc-mvs-term { background: #1f2328; color: #e6edf3; border-radius: 4px; padding: 0.4em 0.6em; min-height: 2.5em; max-height: 9em; overflow-y: auto; font-size: 0.9em; }
+.simtlc-mvs-term .simtlc-help { color: #8b949e; }
+.simtlc-mvs-in { color: #7ee787; }
+.simtlc-mvs-out { color: #e6edf3; }

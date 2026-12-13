@@ -18,7 +18,7 @@ próprio livro.
 | Tabela de análise LR | | a fazer |
 | Árvore sintática da linguagem Simples | | a fazer |
 | Máquina de Turing | `mt/` | pronto |
-| Máquina Virtual Simples (MVS) | | a fazer |
+| Máquina Virtual Simples (MVS) | `mvs/` | pronto |
 | Árvore de ativação e pilha de execução | | a fazer |
 
 ## Organização
@@ -33,6 +33,8 @@ próprio livro.
 | `lib/cyk.js` | Algoritmo CYK: algoritmos (`SimTLC.cyk`) e interface. |
 | `cyk/index.html` | Página avulsa do CYK. |
 | `lib/mt.js` | Máquina de Turing: algoritmos (`SimTLC.mt`) e interface. |
+| `lib/mvs.js` | Máquina Virtual Simples: montador, interpretador (`SimTLC.mvs`) e interface. |
+| `mvs/index.html` | Página avulsa da MVS (`?ex=soma`, `leia`, `enquanto`, `somatudo`, `fatorial`). |
 | `mt/index.html` | Página avulsa da máquina de Turing (`?ex=0n1n`, `palindromo`, `soma`, `w.w`). |
 | `lib/pagina.css` | Estilo das páginas avulsas. |
 | `er-af/index.html` | Página avulsa do simulador ER → AF (aceita `?er=(a|b)*abb`). |
@@ -108,6 +110,21 @@ Como no livro, a fita é ilimitada nos dois sentidos e, sem transição para o p
 passos (padrão 10000), para tratar máquinas que não param.
 
 Opções: `data-entrada` e `data-limite`.
+
+## MVS
+
+O texto do elemento é o programa, uma instrução por linha. O rótulo vem no início da
+linha, antes da instrução (`L1	NADA`, `L1	ENSP`), separado por TAB ou espaços; as
+instruções sem rótulo começam com TAB ou espaços. Comentários começam com `#` ou `//`.
+
+A semântica é a do interpretador `mvs.c` do livro: `s` aponta o topo da pilha (−1
+com a pilha vazia), `d` é o registrador de base, verdadeiro é 1 e falso é 0, e `DIVI`
+faz a divisão inteira. Há as instruções do capítulo 6 e as de subprogramas do
+capítulo 8 (`CRVL ARZL CREL CREG CRVI ARMI SVCP ENSP RTSP`), além de `CMDG`, `CMEG`,
+`CMAG` e `INVE`. Na pilha, o simulador marca o registro de ativação corrente, o
+endereço de retorno e o `d` anterior de cada ativação.
+
+Opções: `data-entrada` (valores para `LEIA`) e `data-limite` (padrão 100000).
 
 ## Embutir numa página
 

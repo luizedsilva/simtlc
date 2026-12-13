@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Máquina Virtual Simples — simtlc</title>
+  <link rel="stylesheet" href="../lib/simtlc.css">
+  <link rel="stylesheet" href="../lib/pagina.css">
+</head>
+<body>
+  <header class="pagina-topo">
+    <h1>Máquina Virtual Simples (MVS)</h1>
+    <p>Execute programas da MVS instrução a instrução e acompanhe os registradores i, s e d, a pilha de dados e o terminal.</p>
+  </header>
+  <main class="pagina-main">
+    <p class="pagina-exemplos" id="exemplos">Exemplos: </p>
+    <div id="sim" class="simtlc" data-sim="mvs" data-layout="page"></div>
+    <section class="pagina-ajuda">
+      <h2>Como usar</h2>
+      <ul>
+        <li>Uma instrução por linha. Um rótulo vem no início da linha, seguido da instrução (<code>L1&#9;NADA</code>, <code>L1&#9;ENSP</code>); as instruções sem rótulo começam com TAB ou espaços. A tecla TAB insere uma tabulação no editor.</li>
+        <li>A semântica é a do interpretador <code>mvs.c</code> do livro: <i>s</i> aponta o topo da pilha (−1 com a pilha vazia), <i>d</i> é o registrador de base dos registros de ativação, verdadeiro é 1 e falso é 0, e <code>DIVI</code> faz a divisão inteira.</li>
+        <li>Instruções: <code>CRCT CRVG ARZG AMEM DMEM SOMA SUBT MULT DIVI CMIG CMMA CMME CONJ DISJ NEGA DSVS DSVF NADA LEIA ESCR INPP FIMP</code> (capítulo 6) e <code>CRVL ARZL CREL CREG CRVI ARMI SVCP ENSP RTSP</code> (subprogramas, capítulo 8). Também <code>CMDG</code> (≠), <code>CMEG</code> (≤), <code>CMAG</code> (≥) e <code>INVE</code> (−x).</li>
+        <li>Os valores lidos por <code>LEIA</code> vêm do campo <b>Entrada</b>, separados por espaço. Se a entrada acabar, a máquina espera: acrescente um valor e avance.</li>
+        <li>Em P, a linha amarela é a próxima instrução (<i>i</i>) e a azul, a que acabou de ser executada. Em M, a pilha aparece do topo para a base; em verde a posição escrita, em azul as lidas e em lilás o registro de ativação corrente, com o endereço de retorno e o <i>d</i> anterior.</li>
+      </ul>
+    </section>
+  </main>
+  <footer class="pagina-rodape">
+    <a href="../">simtlc</a> · simuladores do livro <a href="https://luizedsilva.github.io/livro-tlc/">Teoria de Linguagens e Compiladores</a>
+  </footer>
+  <script src="../lib/simtlc.js"></script>
+  <script src="../lib/mvs.js"></script>
+  <script>
+    const sim = document.getElementById("sim");
+    const api = SimTLC.mount(sim);
+    const box = document.getElementById("exemplos");
+    for (const [id, ex] of Object.entries(SimTLC.mvs.EXAMPLES)) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = ex.title;
+      b.addEventListener("click", () => api.setProgram(ex.text, ex.entrada));
+      box.append(b, " ");
+    }
+    const p = new URLSearchParams(location.search).get("ex");
+    if (p && SimTLC.mvs.EXAMPLES[p]) api.setProgram(SimTLC.mvs.EXAMPLES[p].text, SimTLC.mvs.EXAMPLES[p].entrada);
+  </script>
+</body>
+</html>
