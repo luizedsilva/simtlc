@@ -105,7 +105,7 @@ vazia).
 ## Máquina de Turing
 
 O texto do elemento define a máquina, uma transição por linha, na notação do livro
-(`δ(q0, a) = (q1, x, D)`) ou na forma curta `q0, a -> q1, x, D`. Movimentos `E`, `D`
+(`δ(q0, a) = (q1, x, D)`, com `d` ou `delta` no lugar de `δ` se preferir) ou na forma curta `q0, a -> q1, x, D`. Movimentos `E`, `D`
 e `P` (também `L`, `R` e `S`); o branco é `_` ou `⊔`. As linhas `inicial:`,
 `aceita:`, `rejeita:` e `entrada:` (o alfabeto Σ) são opcionais; `#` começa um
 comentário. Q e Γ saem das transições.

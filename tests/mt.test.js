@@ -73,6 +73,15 @@ n += check("palindromo", ["a", "b"], 10, (w) => w === [...w].reverse().join(""))
   assert.deepStrictEqual(M.tape, ["a", "_"]);
 }
 
+// δ, d e delta no início da linha; nomes de estado que começam com d
+{
+  const show = (src) => T.parseMachine(src).transitions.map((t) => [t.from, t.read, t.to, t.write, t.move].join(" "));
+  for (const l of ["δ(q0, a) = (q1, x, D)", "d(q0, a) = (q1, x, D)", "d (q0,a)=(q1,x,D)", "delta(q0, a) = (q1, x, D)", "D(q0, a) = (q1, x, d)", "(q0, a) = (q1, x, D)", "q0, a -> q1, x, D"])
+    assert.deepStrictEqual(show(l), ["q0 a q1 x D"], l);
+  assert.deepStrictEqual(show("dq, a -> d, a, E\nd, a -> delta1, a, P\ndelta1, a -> dq, a, D"), ["dq a d a E", "d a delta1 a P", "delta1 a dq a D"]);
+  assert.throws(() => T.parseMachine("dx(q0, a) = (q1, a, D)"), /d\(q0, a\)/);
+}
+
 // erros
 assert.throws(() => T.parseMachine("δ(q0, a) = (q1, a, D)\nδ(q0, a) = (q2, a, D)"), /linha 2.*determinística/);
 assert.throws(() => T.parseMachine("δ(q0, a) = (q1, a, X)"), /linha 1/);
