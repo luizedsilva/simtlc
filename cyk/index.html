@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Algoritmo CYK — simtlc</title>
+  <link rel="stylesheet" href="../lib/simtlc.css">
+  <link rel="stylesheet" href="../lib/pagina.css">
+</head>
+<body>
+  <header class="pagina-topo">
+    <h1>Algoritmo de Cocke-Younger-Kasami (CYK)</h1>
+    <p>Reconhecimento de cadeias por uma gramática na Forma Normal de Chomsky, por programação dinâmica, com as árvores de derivação.</p>
+  </header>
+  <main class="pagina-main">
+    <p class="pagina-exemplos">Exemplos:
+      <button type="button" data-g="S -> AB | BC&#10;A -> BA | a&#10;B -> CC | b&#10;C -> AB | a" data-w="baaba">livro: baaba</button>
+      <button type="button" data-g="S -> Z U | Z X&#10;X -> S U&#10;Z -> 0&#10;U -> 1" data-w="000111">0ⁿ1ⁿ</button>
+      <button type="button" data-g="S -> S S | A F | A B&#10;F -> S B&#10;A -> (&#10;B -> )" data-w="(()())">parênteses</button>
+      <button type="button" data-g="S -> S S | a" data-w="aaaa">S → SS | a (ambígua)</button>
+    </p>
+    <div id="sim" class="simtlc" data-sim="cyk" data-layout="page" data-cadeia="baaba">S -> AB | BC
+A -> BA | a
+B -> CC | b
+C -> AB | a</div>
+    <section class="pagina-ajuda">
+      <h2>Como usar</h2>
+      <ul>
+        <li>Escreva a gramática na Forma Normal de Chomsky, uma linha por variável, com as alternativas separadas por <code>|</code>. A primeira variável é o símbolo inicial. Variáveis de um caractere podem vir juntas (<code>A -> BC</code>); com nomes maiores, separe por espaço. Só o símbolo inicial pode produzir <code>ε</code>.</li>
+        <li><b>Executar</b> (ou Enter na cadeia) preenche a tabela. A célula (<i>l</i>, <i>s</i>) guarda as variáveis que geram a subcadeia de comprimento <i>l</i> que começa na posição <i>s</i>.</li>
+        <li>Os botões ⏮ ◀ ▶ fazem o passo a passo: primeiro as produções <i>A</i> → <i>a</i>, depois cada divisão <i>p</i> de cada subcadeia. As duas células combinadas ficam em destaque.</li>
+        <li>Se a cadeia pertence à linguagem, aparecem as árvores de derivação; com uma gramática ambígua, ◀ ▶ percorrem as árvores.</li>
+      </ul>
+    </section>
+  </main>
+  <footer class="pagina-rodape">
+    <a href="../">simtlc</a> · simuladores do livro <a href="https://luizedsilva.github.io/livro-tlc/">Teoria de Linguagens e Compiladores</a>
+  </footer>
+  <script src="../lib/simtlc.js"></script>
+  <script src="../lib/cyk.js"></script>
+  <script>
+    const sim = document.getElementById("sim");
+    const api = SimTLC.mount(sim);
+    for (const b of document.querySelectorAll("[data-g]")) {
+      b.addEventListener("click", () => {
+        sim.querySelector("textarea").value = b.dataset.g;
+        sim.querySelector("input").value = b.dataset.w;
+        api.run();
+      });
+    }
+  </script>
+</body>
+</html>

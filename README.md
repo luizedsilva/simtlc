@@ -14,7 +14,7 @@ próprio livro.
 | --- | --- | --- |
 | Expressão regular → autômato finito | `er-af/` | pronto |
 | Lema do bombeamento | `bombeamento/` | pronto |
-| Algoritmo CYK | | a fazer |
+| Algoritmo CYK | `cyk/` | pronto |
 | Tabela de análise LR | | a fazer |
 | Árvore sintática da linguagem Simples | | a fazer |
 | Máquina de Turing | | a fazer |
@@ -30,6 +30,8 @@ próprio livro.
 | `lib/er-af.js` | Simulador ER → AF: algoritmos (`SimTLC.erAf`) e interface. |
 | `lib/bombeamento.js` | Lema do bombeamento: algoritmos (`SimTLC.bombeamento`) e interface; usa o `er-af.js`. |
 | `bombeamento/index.html` | Página avulsa do lema do bombeamento (aceita `?L=ww` ou `?L=(ab)*`). |
+| `lib/cyk.js` | Algoritmo CYK: algoritmos (`SimTLC.cyk`) e interface. |
+| `cyk/index.html` | Página avulsa do CYK. |
 | `lib/pagina.css` | Estilo das páginas avulsas. |
 | `er-af/index.html` | Página avulsa do simulador ER → AF (aceita `?er=(a|b)*abb`). |
 | `tests/` | Testes dos algoritmos (Node). |
@@ -72,6 +74,23 @@ não regular do livro: `0n1n`, `iguais` (tantos 0s quanto 1s), `ww`, `palindromo
 
 Opções: `data-p`, `data-cadeia`, `data-x`, `data-y` (comprimentos de x e y) e
 `data-i`. O `er-af.js` precisa ser carregado antes do `bombeamento.js`.
+
+## CYK
+
+O texto do elemento é a gramática na Forma Normal de Chomsky: uma linha por variável,
+alternativas separadas por `|`, com `->` ou `→`; a primeira variável é o símbolo
+inicial. Variáveis de um caractere podem vir juntas (`A -> BC`); com nomes maiores,
+separe por espaço (`Expr -> Termo Resto`). Só o símbolo inicial pode produzir `ε`.
+
+A tabela segue a notação do livro: a célula P[l, s] tem as variáveis que geram a
+subcadeia de comprimento l que começa na posição s, e é desenhada em pirâmide sobre a
+cadeia. O passo a passo trata primeiro as produções A → a e depois cada divisão p
+de cada subcadeia, destacando as células P[p, s] e P[l−p, s+p] combinadas. Se a
+cadeia pertence à linguagem, o simulador mostra as árvores de derivação (até 50; o
+total é contado) e destaca na tabela as variáveis da árvore escolhida.
+
+Opções: `data-cadeia` e `data-passo="sim"` (começar no passo a passo, com a tabela
+vazia).
 
 ## Embutir numa página
 
