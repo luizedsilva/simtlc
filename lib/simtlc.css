@@ -469,3 +469,10 @@
 .simtlc-lr-deriv { margin-top: 0.5em; }
 .simtlc-lr-dlist { font-size: 0.9em; white-space: pre; overflow-x: auto; padding: 0.3em 0; }
 .simtlc-svg g.simtlc-on path, .simtlc-svg g.simtlc-on polygon:not([fill="none"]) { fill: var(--simtlc-on); }
+
+/* ---------- árvore sintática da Simples ---------- */
+.simtlc-as-tree { min-height: 8em; }
+.simtlc-as-tokens { max-height: 22em; }
+.simtlc .simtlc-mvs-table tr.simtlc-as-errrow td { background: #ffebe9; color: var(--simtlc-error); font-weight: 700; }
+.simtlc-as-sel { font-size: 0.88em; margin-top: 0.4em; min-height: 1.3em; overflow-wrap: anywhere; }
+.simtlc-svg g.node.simtlc-on path { fill: var(--simtlc-on); stroke-width: 2.2; }

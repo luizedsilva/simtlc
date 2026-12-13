@@ -16,7 +16,7 @@ próprio livro.
 | Lema do bombeamento | `bombeamento/` | pronto |
 | Algoritmo CYK | `cyk/` | pronto |
 | Tabela de análise LR | `lr/` | pronto |
-| Árvore sintática da linguagem Simples | | a fazer |
+| Árvore sintática da linguagem Simples | `arvore/` | pronto |
 | Máquina de Turing | `mt/` | pronto |
 | Máquina Virtual Simples (MVS) | `mvs/` | pronto |
 | Árvore de ativação e pilha de execução | `ativacao/` | pronto |
@@ -39,6 +39,8 @@ próprio livro.
 | `ativacao/index.html` | Página avulsa da árvore de ativação (`?programa=fibonacci&entrada=5`). |
 | `lib/lr.js` | Tabela LR: estados LR(0), tabela SLR(1), análise (`SimTLC.lr`) e interface. |
 | `lr/index.html` | Página avulsa da tabela LR (`?ex=prefixa`, `listas`, `expressoes`, `ids`, `conflito`). |
+| `lib/arvore.js` | Árvore sintática da Simples: léxico, analisador (`SimTLC.arvore`) e interface. |
+| `arvore/index.html` | Página avulsa da árvore sintática (`?ex=maior`, `repete`, `expressao`, `erro`). |
 | `mt/index.html` | Página avulsa da máquina de Turing (`?ex=0n1n`, `palindromo`, `soma`, `w.w`). |
 | `lib/pagina.css` | Estilo das páginas avulsas. |
 | `er-af/index.html` | Página avulsa do simulador ER → AF (aceita `?er=(a|b)*abb`). |
@@ -159,6 +161,17 @@ em vermelho na tabela.
 
 Opções: `data-cadeia` e `data-aba` (`tabela`, `estados`, `automato`, `first`,
 `analise`).
+
+## Árvore sintática da Simples
+
+O texto do elemento é o programa-fonte. A linguagem é a do capítulo 5 (`lexico.l` e
+`sintatico.y`); os operadores `E`, `OU` e `NAO` também valem em minúsculas, e `E` e
+`OU` têm a mesma precedência, como no `%left T_E T_OU` do livro. O analisador é
+descendente recursivo, com precedência nas expressões, e monta os mesmos nós das
+ações semânticas do simulador antigo em Jison (as árvores conferem nos testes, exceto
+pela precedência de `E`/`OU`). Mostra os tokens, a árvore (clique num nó para
+selecionar o trecho do programa), o DOT e, num erro, a linha, a coluna, o símbolo
+encontrado e os esperados.
 
 ## Embutir numa página
 

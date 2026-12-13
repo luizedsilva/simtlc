@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Árvore sintática da Simples — simtlc</title>
+  <link rel="stylesheet" href="../lib/simtlc.css">
+  <link rel="stylesheet" href="../lib/pagina.css">
+</head>
+<body>
+  <header class="pagina-topo">
+    <h1>Árvore sintática de programas na linguagem Simples</h1>
+    <p>Análise léxica e sintática de um programa na linguagem Simples do livro, com os tokens e a árvore sintática construída pelas ações semânticas.</p>
+  </header>
+  <main class="pagina-main">
+    <p class="pagina-exemplos" id="exemplos">Exemplos: </p>
+    <div id="sim" class="simtlc" data-sim="arvore" data-layout="page"></div>
+    <section class="pagina-ajuda">
+      <h2>Como usar</h2>
+      <ul>
+        <li>Digite um programa na linguagem Simples do capítulo 5. A árvore é reconstruída enquanto você digita.</li>
+        <li>A linguagem é a dos arquivos <code>lexico.l</code> e <code>sintatico.y</code> do livro: declarações <code>inteiro</code> e <code>logico</code>, os comandos <code>leia</code>, <code>escreva</code>, <code>se … entao … senao … fimse</code>, <code>enquanto … faca … fimenquanto</code> e a atribuição <code>&lt;-</code>. Nas expressões: <code>* div + - &gt; &lt; =</code> e os operadores lógicos <code>E</code>, <code>OU</code> e <code>NAO</code> (também em minúsculas), com a precedência do <code>sintatico.y</code>.</li>
+        <li>Os nós são os das ações semânticas que montam a árvore; as folhas verdes guardam a informação do código (identificadores, números e constantes lógicas). Clique num nó para ver e selecionar o trecho correspondente do programa.</li>
+        <li>Num erro, a mensagem indica a linha, a coluna, o símbolo encontrado e os símbolos esperados, como a função <code>yyreport_syntax_error()</code> do livro. A aba <b>Tokens</b> mostra a saída do analisador léxico.</li>
+      </ul>
+    </section>
+  </main>
+  <footer class="pagina-rodape">
+    <a href="../">simtlc</a> · simuladores do livro <a href="https://luizedsilva.github.io/livro-tlc/">Teoria de Linguagens e Compiladores</a>
+  </footer>
+  <script src="../lib/simtlc.js"></script>
+  <script src="../lib/arvore.js"></script>
+  <script>
+    const sim = document.getElementById("sim");
+    const api = SimTLC.mount(sim);
+    const box = document.getElementById("exemplos");
+    for (const [id, ex] of Object.entries(SimTLC.arvore.EXAMPLES)) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = ex.title;
+      b.addEventListener("click", () => api.setProgram(ex.text));
+      box.append(b, " ");
+    }
+    const p = new URLSearchParams(location.search).get("ex");
+    if (p && SimTLC.arvore.EXAMPLES[p]) api.setProgram(SimTLC.arvore.EXAMPLES[p].text);
+  </script>
+</body>
+</html>
