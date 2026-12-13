@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Máquina de Turing — simtlc</title>
+  <link rel="stylesheet" href="../lib/simtlc.css">
+  <link rel="stylesheet" href="../lib/pagina.css">
+</head>
+<body>
+  <header class="pagina-topo">
+    <h1>Máquina de Turing</h1>
+    <p>Defina a função de transição, acompanhe a fita, o diagrama e a sequência de configurações instantâneas.</p>
+  </header>
+  <main class="pagina-main">
+    <p class="pagina-exemplos" id="exemplos">Exemplos: </p>
+    <div id="sim" class="simtlc" data-sim="mt" data-layout="page"></div>
+    <section class="pagina-ajuda">
+      <h2>Como usar</h2>
+      <ul>
+        <li>Escreva uma transição por linha, na notação do livro: <code>δ(q0, a) = (q1, x, D)</code>, ou, mais curto, <code>q0, a -> q1, x, D</code>. Os movimentos são <code>E</code> (esquerda), <code>D</code> (direita) e <code>P</code> (permanece). O branco é <code>_</code> (ou <code>⊔</code>).</li>
+        <li>As linhas <code>inicial:</code>, <code>aceita:</code> e <code>rejeita:</code> indicam os estados especiais; <code>entrada:</code> dá o alfabeto de entrada Σ, conferido na cadeia. Os estados e o alfabeto da fita saem das transições. Linhas começadas por <code>#</code> são comentários.</li>
+        <li>Como no livro, a fita é ilimitada nos dois sentidos e, sem transição para o par (estado, símbolo lido), a máquina para e rejeita.</li>
+        <li>▶ dá um passo, ◀ volta, ⏵ executa com animação e ⏭ vai ao fim. O diagrama e a tabela destacam o estado e a transição de cada passo; na aba <b>Configurações</b>, clique numa linha para voltar a ela.</li>
+      </ul>
+    </section>
+  </main>
+  <footer class="pagina-rodape">
+    <a href="../">simtlc</a> · simuladores do livro <a href="https://luizedsilva.github.io/livro-tlc/">Teoria de Linguagens e Compiladores</a>
+  </footer>
+  <script src="../lib/simtlc.js"></script>
+  <script src="../lib/mt.js"></script>
+  <script>
+    const sim = document.getElementById("sim");
+    const api = SimTLC.mount(sim);
+    const box = document.getElementById("exemplos");
+    for (const [id, ex] of Object.entries(SimTLC.mt.EXAMPLES)) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = ex.title;
+      b.addEventListener("click", () => api.setMachine(ex.text, ex.entrada));
+      box.append(b, " ");
+    }
+    const p = new URLSearchParams(location.search).get("ex");
+    if (p && SimTLC.mt.EXAMPLES[p]) api.setMachine(SimTLC.mt.EXAMPLES[p].text, SimTLC.mt.EXAMPLES[p].entrada);
+  </script>
+</body>
+</html>

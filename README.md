@@ -17,7 +17,7 @@ próprio livro.
 | Algoritmo CYK | `cyk/` | pronto |
 | Tabela de análise LR | | a fazer |
 | Árvore sintática da linguagem Simples | | a fazer |
-| Máquina de Turing | | a fazer |
+| Máquina de Turing | `mt/` | pronto |
 | Máquina Virtual Simples (MVS) | | a fazer |
 | Árvore de ativação e pilha de execução | | a fazer |
 
@@ -32,6 +32,8 @@ próprio livro.
 | `bombeamento/index.html` | Página avulsa do lema do bombeamento (aceita `?L=ww` ou `?L=(ab)*`). |
 | `lib/cyk.js` | Algoritmo CYK: algoritmos (`SimTLC.cyk`) e interface. |
 | `cyk/index.html` | Página avulsa do CYK. |
+| `lib/mt.js` | Máquina de Turing: algoritmos (`SimTLC.mt`) e interface. |
+| `mt/index.html` | Página avulsa da máquina de Turing (`?ex=0n1n`, `palindromo`, `soma`, `w.w`). |
 | `lib/pagina.css` | Estilo das páginas avulsas. |
 | `er-af/index.html` | Página avulsa do simulador ER → AF (aceita `?er=(a|b)*abb`). |
 | `tests/` | Testes dos algoritmos (Node). |
@@ -91,6 +93,21 @@ total é contado) e destaca na tabela as variáveis da árvore escolhida.
 
 Opções: `data-cadeia` e `data-passo="sim"` (começar no passo a passo, com a tabela
 vazia).
+
+## Máquina de Turing
+
+O texto do elemento define a máquina, uma transição por linha, na notação do livro
+(`δ(q0, a) = (q1, x, D)`) ou na forma curta `q0, a -> q1, x, D`. Movimentos `E`, `D`
+e `P` (também `L`, `R` e `S`); o branco é `_` ou `⊔`. As linhas `inicial:`,
+`aceita:`, `rejeita:` e `entrada:` (o alfabeto Σ) são opcionais; `#` começa um
+comentário. Q e Γ saem das transições.
+
+Como no livro, a fita é ilimitada nos dois sentidos e, sem transição para o par
+(estado, símbolo lido), a máquina para e rejeita. A configuração é mostrada como
+⟨u, q, av⟩, com ε quando à esquerda só há brancos. A execução para em `data-limite`
+passos (padrão 10000), para tratar máquinas que não param.
+
+Opções: `data-entrada` e `data-limite`.
 
 ## Embutir numa página
 

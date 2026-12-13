@@ -330,3 +330,35 @@
 .simtlc-tree circle { fill: #eef4fc; stroke: var(--simtlc-accent); stroke-width: 1.2; }
 .simtlc-tree text { text-anchor: middle; font-family: var(--simtlc-mono); font-size: 13px; fill: var(--simtlc-text); }
 .simtlc-tree text.simtlc-tree-leaf { font-size: 15px; font-weight: 600; }
+
+/* ---------- máquina de Turing ---------- */
+.simtlc-mt-tape { overflow-x: auto; padding: 0.4em 0 1.9em; scroll-behavior: smooth; }
+.simtlc-mt-strip { display: inline-flex; margin: 0 auto; min-width: 100%; justify-content: safe center; }
+.simtlc-mt-cell {
+  position: relative; flex: 0 0 auto; width: 2em; height: 2em; line-height: 2em; text-align: center;
+  border: 1px solid var(--simtlc-border); margin-left: -1px; background: #fff; font-size: 1.05em;
+}
+.simtlc-mt-cell.simtlc-mt-blank { color: #b0b7c0; }
+.simtlc-mt-cell.simtlc-mt-written { background: #eef6ff; }
+.simtlc-mt-cell.simtlc-mt-head { background: var(--simtlc-on); border: 2px solid var(--simtlc-text); z-index: 1; font-weight: 700; }
+.simtlc-mt-state {
+  position: absolute; left: 50%; top: 100%; transform: translateX(-50%); margin-top: 0.25em;
+  font-size: 0.72em; font-weight: 700; line-height: 1.2; white-space: nowrap;
+  background: var(--simtlc-text); color: #fff; border-radius: 3px; padding: 0.05em 0.35em;
+}
+.simtlc-mt-state::before {
+  content: ""; position: absolute; left: 50%; bottom: 100%; transform: translateX(-50%);
+  border: 0.3em solid transparent; border-bottom-color: var(--simtlc-text);
+}
+.simtlc-mt-conf { margin: 0.2em 0; font-size: 0.95em; overflow-wrap: anywhere; }
+.simtlc-mt-delta { color: var(--simtlc-muted); }
+.simtlc-mt-panes { margin-top: 0.4em; }
+.simtlc-mt-seq { max-height: 18em; overflow-y: auto; font-size: 0.9em; }
+.simtlc-mt-seqrow { padding: 0.05em 0.3em; cursor: pointer; white-space: pre; }
+.simtlc-mt-seqrow:hover { background: #f3f4f6; }
+.simtlc-mt-seqrow.simtlc-selected { background: #fff8c5; }
+.simtlc .simtlc-mt-table td { white-space: nowrap; text-align: center; }
+.simtlc .simtlc-mt-table td.simtlc-mt-cur { background: var(--simtlc-on); font-weight: 700; }
+.simtlc-svg g.simtlc-edge-on path { stroke: #d1242f; stroke-width: 2.4; }
+.simtlc-svg g.simtlc-edge-on polygon { fill: #d1242f; stroke: #d1242f; }
+.simtlc-svg g.simtlc-edge-on text { fill: #d1242f; font-weight: 700; }

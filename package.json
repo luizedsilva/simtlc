@@ -4,7 +4,7 @@
   "private": true,
   "description": "Simuladores de Teoria de Linguagens e Compiladores no navegador, embutíveis em páginas HTML e Quarto.",
   "scripts": {
-    "test": "node tests/er-af.test.js && node tests/bombeamento.test.js && node tests/cyk.test.js",
+    "test": "node tests/er-af.test.js && node tests/bombeamento.test.js && node tests/cyk.test.js && node tests/mt.test.js",
     "serve": "python3 -m http.server 8000"
   }
 }
