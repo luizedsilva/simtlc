@@ -1,0 +1,222 @@
+/* Estilos dos simuladores simtlc. As variáveis --simtlc-* podem ser sobrescritas pela
+   página que os embute (por exemplo, um tema do Quarto). */
+.simtlc {
+  --simtlc-border: #d0d7de;
+  --simtlc-bg: #ffffff;
+  --simtlc-bar: #f6f8fa;
+  --simtlc-accent: #1f6feb;
+  --simtlc-text: #1f2328;
+  --simtlc-muted: #656d76;
+  --simtlc-error: #cf222e;
+  --simtlc-ok: #1a7f37;
+  --simtlc-on: #ffe58f;
+  --simtlc-mono: ui-monospace, "SFMono-Regular", "DejaVu Sans Mono", Menlo, Consolas, monospace;
+  color: var(--simtlc-text);
+  font-size: 0.95rem;
+  margin: 1em 0;
+}
+.simtlc-root {
+  border: 1px solid var(--simtlc-border);
+  border-radius: 6px;
+  background: var(--simtlc-bg);
+  overflow: hidden;
+}
+.simtlc-mono { font-family: var(--simtlc-mono); }
+
+/* barra de entrada */
+.simtlc-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.4em;
+  padding: 0.5em 0.6em;
+  background: var(--simtlc-bar);
+  border-bottom: 1px solid var(--simtlc-border);
+  margin: 0;
+}
+.simtlc-label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15em;
+  font-size: 0.8em;
+  color: var(--simtlc-muted);
+  flex: 1 1 12em;
+  margin: 0;
+}
+.simtlc-input {
+  font-size: 1.05rem;
+  padding: 0.25em 0.45em;
+  border: 1px solid var(--simtlc-border);
+  border-radius: 4px;
+  background: var(--simtlc-bg);
+  color: var(--simtlc-text);
+  min-width: 0;
+}
+.simtlc-input:focus,
+.simtlc-text:focus { outline: 2px solid var(--simtlc-accent); outline-offset: -1px; }
+.simtlc-input.simtlc-invalid { border-color: var(--simtlc-error); }
+
+.simtlc-btn {
+  font: inherit;
+  font-size: 0.9em;
+  padding: 0.3em 0.75em;
+  border: 1px solid var(--simtlc-border);
+  border-radius: 4px;
+  background: var(--simtlc-bg);
+  color: var(--simtlc-text);
+  cursor: pointer;
+  line-height: 1.4;
+}
+.simtlc-btn:hover:not(:disabled) { border-color: var(--simtlc-accent); }
+.simtlc-btn:disabled { opacity: 0.45; cursor: default; }
+.simtlc-btn.simtlc-primary {
+  background: var(--simtlc-accent);
+  border-color: var(--simtlc-accent);
+  color: #fff;
+}
+.simtlc-btn.simtlc-small { padding: 0.3em 0.55em; }
+
+.simtlc-error {
+  color: var(--simtlc-error);
+  padding: 0.4em 0.7em;
+  border-bottom: 1px solid var(--simtlc-border);
+  font-size: 0.9em;
+}
+
+/* abas */
+.simtlc-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  border-bottom: 1px solid var(--simtlc-border);
+  padding: 0 0.4em;
+  background: var(--simtlc-bar);
+}
+.simtlc-tab {
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--simtlc-muted);
+  padding: 0.4em 0.8em;
+}
+.simtlc-tab:hover:not(:disabled) { color: var(--simtlc-text); }
+.simtlc-tab.simtlc-active {
+  color: var(--simtlc-text);
+  border-bottom-color: var(--simtlc-accent);
+  font-weight: 600;
+}
+
+/* painéis */
+.simtlc-panel { padding: 0.6em 0.7em 0.7em; }
+.simtlc-panel[hidden] { display: none; }
+.simtlc-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.5em;
+  margin-top: 0.5em;
+}
+.simtlc-statsrow { justify-content: space-between; align-items: center; margin-top: 0.2em; }
+.simtlc-stats { color: var(--simtlc-muted); font-size: 0.85em; }
+.simtlc-check { font-size: 0.85em; color: var(--simtlc-muted); display: inline-flex; gap: 0.3em; align-items: center; margin: 0; }
+.simtlc-check[hidden] { display: none; }
+.simtlc-help { color: var(--simtlc-muted); font-size: 0.8em; margin: 0.4em 0 0; }
+
+/* diagrama */
+.simtlc-diagram {
+  justify-content: safe center;
+  display: flex;
+  overflow-x: auto;
+  min-height: 4em;
+  transition: opacity 0.15s;
+}
+.simtlc-diagram.simtlc-loading { opacity: 0.4; }
+.simtlc-diagram:empty::before {
+  content: "Desenhando o diagrama…";
+  color: var(--simtlc-muted);
+  font-size: 0.85em;
+  align-self: center;
+}
+.simtlc-svg { width: 100%; height: auto; display: block; }
+.simtlc-svg g.node ellipse,
+.simtlc-svg g.node polygon { transition: fill 0.15s; }
+/* o círculo de fora do estado final (doublecircle) não tem preenchimento */
+.simtlc-svg g.simtlc-on ellipse:not([fill="none"]) { fill: var(--simtlc-on); }
+.simtlc-svg g.simtlc-accept ellipse:not([fill="none"]) { fill: #b4f1c3; }
+.simtlc-svg g.simtlc-reject ellipse:not([fill="none"]) { fill: #ffc9c9; }
+
+/* teste de cadeia */
+.simtlc-test .simtlc-label { flex: 1 1 10em; }
+.simtlc-steps { display: inline-flex; gap: 0.25em; }
+.simtlc-tape {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin-top: 0.5em;
+  font-size: 1.05rem;
+}
+.simtlc-cell {
+  min-width: 1.6em;
+  text-align: center;
+  padding: 0.1em 0.2em;
+  border: 1px solid var(--simtlc-border);
+  border-radius: 3px;
+  background: var(--simtlc-bg);
+}
+.simtlc-cell.simtlc-read { color: var(--simtlc-muted); background: var(--simtlc-bar); }
+.simtlc-cell.simtlc-head { border-color: var(--simtlc-accent); box-shadow: 0 0 0 1px var(--simtlc-accent); }
+.simtlc-cell.simtlc-empty { color: var(--simtlc-muted); border-style: dashed; }
+.simtlc-verdict { margin-top: 0.35em; font-size: 0.9em; min-height: 1.4em; }
+.simtlc-verdict.simtlc-ok { color: var(--simtlc-ok); }
+.simtlc-verdict.simtlc-no { color: var(--simtlc-error); }
+
+/* tabela de transição */
+.simtlc-details { margin-top: 0.6em; }
+.simtlc-details > summary { cursor: pointer; color: var(--simtlc-muted); font-size: 0.9em; }
+.simtlc-tablehost { overflow-x: auto; margin-top: 0.4em; }
+.simtlc .simtlc-table { border-collapse: collapse; font-size: 0.9em; margin: 0; width: auto; }
+.simtlc .simtlc-table th,
+.simtlc .simtlc-table td {
+  border: 1px solid var(--simtlc-border);
+  padding: 0.2em 0.6em;
+  text-align: center;
+  background: transparent;
+}
+.simtlc .simtlc-table th { background: var(--simtlc-bar); font-weight: 600; }
+.simtlc .simtlc-table td.simtlc-mark { color: var(--simtlc-muted); border-right: 0; padding-right: 0.1em; }
+
+/* busca no texto */
+.simtlc-text {
+  width: 100%;
+  box-sizing: border-box;
+  font-size: 0.95rem;
+  padding: 0.4em;
+  border: 1px solid var(--simtlc-border);
+  border-radius: 4px;
+  background: var(--simtlc-bg);
+  color: var(--simtlc-text);
+  resize: vertical;
+}
+.simtlc-search {
+  margin: 0.5em 0 0;
+  padding: 0.5em;
+  background: var(--simtlc-bar);
+  border: 1px solid var(--simtlc-border);
+  border-radius: 4px;
+  white-space: pre-wrap;
+  word-break: break-all;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+.simtlc-hit { padding: 0.05em 0; border-radius: 2px; color: inherit; }
+.simtlc-hit0 { background: #fff1a8; }
+.simtlc-hit1 { background: #bfe3ff; }
+.simtlc-hit2 { background: #c6f5c6; }
+.simtlc-hit3 { background: #ffd0dd; }
+.simtlc-hit4 { background: #e3d2ff; }
+.simtlc-hit5 { background: #ffd9b0; }
+
+/* layout de página (simulador sozinho) */
+.simtlc-page { margin: 0; }
+.simtlc-page .simtlc-panel { padding: 0.8em 1em 1em; }

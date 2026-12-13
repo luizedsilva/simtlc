@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ER → AF — simtlc</title>
+  <link rel="stylesheet" href="../lib/simtlc.css">
+  <link rel="stylesheet" href="../lib/pagina.css">
+</head>
+<body>
+  <header class="pagina-topo">
+    <h1>Expressão regular → autômato finito</h1>
+    <p>AFN pelas construções de Sipser, AFD pela construção dos subconjuntos, AFD mínimo e busca de padrões num texto.</p>
+  </header>
+  <main class="pagina-main">
+    <p class="pagina-exemplos">Exemplos:
+      <button type="button" data-er="(0|1)*01">(0|1)*01</button>
+      <button type="button" data-er="0*1|0">0*1|0</button>
+      <button type="button" data-er="(a|b)*abb">(a|b)*abb</button>
+      <button type="button" data-er="1(0|1)*1|1">1(0|1)*1|1</button>
+      <button type="button" data-er="(ab|a)*">(ab|a)*</button>
+    </p>
+    <div id="sim" class="simtlc" data-sim="er-af" data-layout="page">(0|1)*01</div>
+    <section class="pagina-ajuda">
+      <h2>Como usar</h2>
+      <ul>
+        <li>Digite a expressão e tecle Enter. Os símbolos têm um caractere; <code>|</code> é a união, a concatenação é implícita, e há <code>*</code>, <code>+</code>, <code>?</code> e parênteses. <code>ε</code> é a palavra vazia (botão ε). Um metacaractere precedido de <code>\</code> vale como símbolo.</li>
+        <li>As abas mostram o AFN, o AFD e o AFD mínimo. A tabela de transição de cada um fica sob o diagrama.</li>
+        <li>Em <b>Testar cadeia</b>, os botões ◀ ▶ percorrem a cadeia símbolo a símbolo e destacam no diagrama os estados ativos.</li>
+        <li>No AFD, o estado de erro (∅) fica oculto, como nas figuras do livro; marque <b>mostrar o estado de erro</b> para vê-lo.</li>
+        <li><b>Busca no texto</b> marca as ocorrências da linguagem num texto que você pode editar.</li>
+      </ul>
+    </section>
+  </main>
+  <footer class="pagina-rodape">
+    <a href="../">simtlc</a> · simuladores do livro <a href="https://luizedsilva.github.io/livro-tlc/">Teoria de Linguagens e Compiladores</a>
+  </footer>
+  <script src="../lib/simtlc.js"></script>
+  <script src="../lib/er-af.js"></script>
+  <script>
+    // a expressão pode vir no endereço: er-af/?er=(a|b)*abb
+    const sim = document.getElementById("sim");
+    const er = new URLSearchParams(location.search).get("er");
+    if (er) sim.textContent = er;
+    const api = SimTLC.mount(sim);
+    for (const b of document.querySelectorAll("[data-er]")) {
+      b.addEventListener("click", () => {
+        const input = sim.querySelector(".simtlc-input");
+        input.value = b.dataset.er;
+        api.generate();
+        input.focus();
+      });
+    }
+  </script>
+</body>
+</html>

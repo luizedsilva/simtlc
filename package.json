@@ -1,0 +1,10 @@
+{
+  "name": "simtlc",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Simuladores de Teoria de Linguagens e Compiladores no navegador, embutíveis em páginas HTML e Quarto.",
+  "scripts": {
+    "test": "node tests/er-af.test.js",
+    "serve": "python3 -m http.server 8000"
+  }
+}
