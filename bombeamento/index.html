@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lema do bombeamento — simtlc</title>
+  <link rel="stylesheet" href="../lib/simtlc.css">
+  <link rel="stylesheet" href="../lib/pagina.css">
+</head>
+<body>
+  <header class="pagina-topo">
+    <h1>Lema do bombeamento para linguagens regulares</h1>
+    <p>Escolha uma linguagem, uma cadeia <i>s</i> e uma decomposição <i>s = xyz</i>; depois bombeie <i>y</i> e veja se <i>xy<sup>i</sup>z</i> continua na linguagem.</p>
+  </header>
+  <main class="pagina-main">
+    <div id="sim" class="simtlc" data-sim="bombeamento" data-layout="page">0n1n</div>
+    <section class="pagina-ajuda">
+      <h2>O lema</h2>
+      <p>Se <i>A</i> é regular, existe <i>p</i> tal que toda <i>s</i> ∈ <i>A</i> com |<i>s</i>| ≥ <i>p</i> pode ser escrita como <i>s = xyz</i>, com (1) <i>xy<sup>i</sup>z</i> ∈ <i>A</i> para todo <i>i</i> ≥ 0; (2) |<i>y</i>| &gt; 0; (3) |<i>xy</i>| ≤ <i>p</i>.</p>
+      <h2>Como usar</h2>
+      <ul>
+        <li>Para uma linguagem regular, dada por uma expressão regular, <i>p</i> é o número de estados do AFD mínimo. A linha de estados mostra o caminho do autômato: entre os <i>p</i>+1 primeiros estados, algum se repete, e o trecho lido entre as duas ocorrências é o <i>y</i>. <b>Pelo autômato</b> escolhe essa decomposição.</li>
+        <li>Para as linguagens não regulares, <i>p</i> é desconhecido: mude o valor ou deixe o adversário escolher.</li>
+        <li>Os controles |<i>x</i>| e |<i>y</i>| respeitam |<i>y</i>| &gt; 0 e |<i>xy</i>| ≤ <i>p</i>; o controle <i>i</i> bombeia <i>y</i>.</li>
+        <li>A tabela analisa todas as decomposições. Para provar que a linguagem não é regular, todas precisam ser quebradas por algum <i>i</i>. Clique numa linha para vê-la.</li>
+      </ul>
+    </section>
+  </main>
+  <footer class="pagina-rodape">
+    <a href="../">simtlc</a> · simuladores do livro <a href="https://luizedsilva.github.io/livro-tlc/">Teoria de Linguagens e Compiladores</a>
+  </footer>
+  <script src="../lib/simtlc.js"></script>
+  <script src="../lib/er-af.js"></script>
+  <script src="../lib/bombeamento.js"></script>
+  <script>
+    // a linguagem pode vir no endereço: bombeamento/?L=ww ou ?L=(ab)*
+    const sim = document.getElementById("sim");
+    const L = new URLSearchParams(location.search).get("L");
+    if (L) sim.textContent = L;
+    SimTLC.mount(sim);
+  </script>
+</body>
+</html>

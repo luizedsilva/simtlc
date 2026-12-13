@@ -13,7 +13,7 @@ próprio livro.
 | Simulador | Página | Situação |
 | --- | --- | --- |
 | Expressão regular → autômato finito | `er-af/` | pronto |
-| Lema do bombeamento | | a fazer |
+| Lema do bombeamento | `bombeamento/` | pronto |
 | Algoritmo CYK | | a fazer |
 | Tabela de análise LR | | a fazer |
 | Árvore sintática da linguagem Simples | | a fazer |
@@ -28,6 +28,8 @@ próprio livro.
 | `lib/simtlc.js` | Núcleo: registro e montagem dos simuladores, Graphviz (Viz.js) e apoio à interface. |
 | `lib/simtlc.css` | Estilos comuns; as variáveis `--simtlc-*` podem ser trocadas pela página. |
 | `lib/er-af.js` | Simulador ER → AF: algoritmos (`SimTLC.erAf`) e interface. |
+| `lib/bombeamento.js` | Lema do bombeamento: algoritmos (`SimTLC.bombeamento`) e interface; usa o `er-af.js`. |
+| `bombeamento/index.html` | Página avulsa do lema do bombeamento (aceita `?L=ww` ou `?L=(ab)*`). |
 | `lib/pagina.css` | Estilo das páginas avulsas. |
 | `er-af/index.html` | Página avulsa do simulador ER → AF (aceita `?er=(a|b)*abb`). |
 | `tests/` | Testes dos algoritmos (Node). |
@@ -54,6 +56,22 @@ destacam no diagrama os estados ativos; no fim, o estado fica verde (aceita) ou 
 Sintaxe: símbolos de um caractere, `|` (união), concatenação implícita, `*`, `+`, `?` e
 parênteses; `ε` é a palavra vazia (há um botão para inseri-lo) e `\` antes de um
 metacaractere o torna um símbolo comum.
+
+## Lema do bombeamento
+
+A linguagem é o texto do elemento: uma expressão regular ou o nome de uma linguagem
+não regular do livro: `0n1n`, `iguais` (tantos 0s quanto 1s), `ww`, `palindromos`,
+`quadrados` (1 elevado a n²), `0i1j` (i > j) ou `parenteses`.
+
+- Numa linguagem regular, *p* é o número de estados do AFD mínimo (obtido pelo
+  `er-af`). A linha de estados mostra o caminho do AFD sobre *s* e o laço formado
+  pelo estado repetido; **Pelo autômato** escolhe essa decomposição.
+- Numa linguagem não regular, *p* é livre (de 1 a 10), ou escolhido pelo adversário.
+- A tabela analisa todas as decomposições com |y| > 0 e |xy| ≤ p, para i = 0…5, e
+  diz se todas são quebradas.
+
+Opções: `data-p`, `data-cadeia`, `data-x`, `data-y` (comprimentos de x e y) e
+`data-i`. O `er-af.js` precisa ser carregado antes do `bombeamento.js`.
 
 ## Embutir numa página
 

@@ -220,3 +220,67 @@
 /* layout de página (simulador sozinho) */
 .simtlc-page { margin: 0; }
 .simtlc-page .simtlc-panel { padding: 0.8em 1em 1em; }
+
+/* ---------- bombeamento ---------- */
+.simtlc {
+  --simtlc-x: #dbeafe; --simtlc-x-line: #1769aa;
+  --simtlc-y: #ffedd5; --simtlc-y-line: #c2410c;
+  --simtlc-z: #dcfce7; --simtlc-z-line: #18794e;
+}
+.simtlc-select { font-size: 0.95rem; }
+.simtlc-label.simtlc-narrow { flex: 0 0 4.5em; }
+.simtlc-label[hidden] { display: none; }
+.simtlc-btn[hidden] { display: none; }
+.simtlc-info { margin: 0 0 0.3em; }
+.simtlc-sliders { align-items: center; }
+.simtlc-slider { flex: 1 1 7em; font-size: 0.85em; color: var(--simtlc-text); }
+.simtlc-slider input { width: 100%; }
+.simtlc-pumpview { margin-top: 0.6em; overflow-x: auto; }
+.simtlc-pumpsvg { display: block; height: auto; max-width: none; margin: 0 auto; }
+.simtlc-pumpsvg text { font-family: var(--simtlc-mono); fill: var(--simtlc-text); }
+.simtlc-pumpsvg .simtlc-svglabel { font-family: inherit; font-size: 11px; fill: var(--simtlc-muted); }
+.simtlc-pumpsvg .simtlc-big { font-size: 15px; font-style: italic; fill: var(--simtlc-text); }
+.simtlc-pumpsvg .simtlc-mid { text-anchor: middle; }
+.simtlc-pumpsvg .simtlc-sym { font-size: 15px; text-anchor: middle; }
+.simtlc-pumpsvg .simtlc-segname { font-size: 13px; font-style: italic; text-anchor: middle; font-family: inherit; }
+.simtlc-pumpsvg .simtlc-statename { font-size: 8.5px; text-anchor: middle; }
+.simtlc-pumpsvg .simtlc-state { fill: var(--simtlc-bg); stroke: #8a929c; stroke-width: 1; }
+.simtlc-pumpsvg .simtlc-state.simtlc-y { fill: var(--simtlc-y); stroke: var(--simtlc-y-line); stroke-width: 2; }
+.simtlc-pumpsvg .simtlc-state-in { fill: none; stroke: #8a929c; stroke-width: 0.8; }
+.simtlc-pumpsvg .simtlc-loop { fill: none; stroke: var(--simtlc-y-line); stroke-width: 1.8; }
+.simtlc-pumpsvg .simtlc-pmark { fill: none; stroke: var(--simtlc-text); stroke-width: 1; }
+.simtlc-pumpsvg rect.simtlc-seg-x { fill: var(--simtlc-x); stroke: var(--simtlc-x-line); }
+.simtlc-pumpsvg rect.simtlc-seg-y { fill: var(--simtlc-y); stroke: var(--simtlc-y-line); }
+.simtlc-pumpsvg rect.simtlc-seg-z { fill: var(--simtlc-z); stroke: var(--simtlc-z-line); }
+.simtlc-pumpsvg .simtlc-brace-x { stroke: var(--simtlc-x-line); stroke-width: 2; }
+.simtlc-pumpsvg .simtlc-brace-y { stroke: var(--simtlc-y-line); stroke-width: 2; }
+.simtlc-pumpsvg .simtlc-brace-z { stroke: var(--simtlc-z-line); stroke-width: 2; }
+.simtlc-pumpsvg .simtlc-txt-x { fill: var(--simtlc-x-line); }
+.simtlc-pumpsvg .simtlc-txt-y { fill: var(--simtlc-y-line); }
+.simtlc-pumpsvg .simtlc-txt-z { fill: var(--simtlc-z-line); }
+.simtlc-pumped { display: flex; align-items: flex-start; gap: 0.5em; margin-top: 0.5em; }
+.simtlc-pumplabel { white-space: nowrap; padding-top: 0.15em; font-style: italic; }
+.simtlc-cells { display: flex; flex-wrap: wrap; gap: 0; }
+.simtlc-cells .simtlc-cell { border-radius: 0; margin-left: -1px; min-width: 1.5em; }
+.simtlc-cell.simtlc-seg-x { background: var(--simtlc-x); border-color: var(--simtlc-x-line); }
+.simtlc-cell.simtlc-seg-y { background: var(--simtlc-y); border-color: var(--simtlc-y-line); }
+.simtlc-cell.simtlc-seg-z { background: var(--simtlc-z); border-color: var(--simtlc-z-line); }
+.simtlc-cell.simtlc-copy { border-left: 3px solid var(--simtlc-y-line); }
+.simtlc-txt-x { color: var(--simtlc-x-line); }
+.simtlc-txt-y { color: var(--simtlc-y-line); }
+.simtlc-txt-z { color: var(--simtlc-z-line); }
+.simtlc-conclusion {
+  margin-top: 0.7em;
+  padding: 0.45em 0.6em;
+  border-radius: 4px;
+  background: var(--simtlc-bar);
+  font-size: 0.9em;
+}
+.simtlc-conclusion:empty { display: none; }
+.simtlc-conclusion.simtlc-ok { background: #e7f6ec; color: var(--simtlc-ok); }
+.simtlc-conclusion.simtlc-no { background: #fdecec; color: var(--simtlc-error); }
+.simtlc .simtlc-splits tr:not(:first-child) { cursor: pointer; }
+.simtlc .simtlc-splits tr:not(:first-child):hover td { background: var(--simtlc-bar); }
+.simtlc .simtlc-splits tr.simtlc-selected td { background: #fff8c5; }
+.simtlc .simtlc-table td.simtlc-in { color: var(--simtlc-ok); }
+.simtlc .simtlc-table td.simtlc-out { color: var(--simtlc-error); }
