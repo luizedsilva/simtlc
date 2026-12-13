@@ -15,7 +15,7 @@ próprio livro.
 | Expressão regular → autômato finito | `er-af/` | pronto |
 | Lema do bombeamento | `bombeamento/` | pronto |
 | Algoritmo CYK | `cyk/` | pronto |
-| Tabela de análise LR | | a fazer |
+| Tabela de análise LR | `lr/` | pronto |
 | Árvore sintática da linguagem Simples | | a fazer |
 | Máquina de Turing | `mt/` | pronto |
 | Máquina Virtual Simples (MVS) | `mvs/` | pronto |
@@ -37,6 +37,8 @@ próprio livro.
 | `mvs/index.html` | Página avulsa da MVS (`?ex=soma`, `leia`, `enquanto`, `somatudo`, `fatorial`). |
 | `lib/ativacao.js` | Árvore de ativação: programas instrumentados (`SimTLC.ativacao`) e interface. |
 | `ativacao/index.html` | Página avulsa da árvore de ativação (`?programa=fibonacci&entrada=5`). |
+| `lib/lr.js` | Tabela LR: estados LR(0), tabela SLR(1), análise (`SimTLC.lr`) e interface. |
+| `lr/index.html` | Página avulsa da tabela LR (`?ex=prefixa`, `listas`, `expressoes`, `ids`, `conflito`). |
 | `mt/index.html` | Página avulsa da máquina de Turing (`?ex=0n1n`, `palindromo`, `soma`, `w.w`). |
 | `lib/pagina.css` | Estilo das páginas avulsas. |
 | `er-af/index.html` | Página avulsa do simulador ER → AF (aceita `?er=(a|b)*abb`). |
@@ -141,6 +143,22 @@ ou o valor de n.
 
 Opções: `data-programa`, `data-entrada` e `data-passo` (número do passo inicial ou
 `fim`).
+
+## Tabela LR
+
+O texto do elemento é a gramática: uma linha por variável, alternativas com `|`, com
+`->`, `→` ou `::=`; a primeira variável é a inicial. Sem espaços no lado direito,
+cada caractere é um símbolo (`E -> +EE`); com espaços, os símbolos são as palavras
+(`F -> ( E ) | id`). `ε` é a cadeia vazia e `#` marca o fim da entrada.
+
+Como no livro, o simulador acrescenta S′ → S#, constrói a coleção de estados LR(0)
+(e0, e1, … na ordem de TRANSFERE), a tabela SLR(1) com as colunas das variáveis e o
+`acc` na coluna `#`, e segue o algoritmo de análise com o “símbolo reduzido”. O
+acompanhamento usa a notação da tabela do livro (pilha e0 +2 *3 …). Conflitos ficam
+em vermelho na tabela.
+
+Opções: `data-cadeia` e `data-aba` (`tabela`, `estados`, `automato`, `first`,
+`analise`).
 
 ## Embutir numa página
 

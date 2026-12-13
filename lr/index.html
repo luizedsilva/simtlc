@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tabela de análise LR — simtlc</title>
+  <link rel="stylesheet" href="../lib/simtlc.css">
+  <link rel="stylesheet" href="../lib/pagina.css">
+</head>
+<body>
+  <header class="pagina-topo">
+    <h1>Construção da tabela de análise LR</h1>
+    <p>Coleção de estados LR(0), tabela SLR(1), autômato, FIRST/FOLLOW e o algoritmo de análise passo a passo, na notação do livro.</p>
+  </header>
+  <main class="pagina-main">
+    <p class="pagina-exemplos" id="exemplos">Exemplos: </p>
+    <div id="sim" class="simtlc" data-sim="lr" data-layout="page"></div>
+    <section class="pagina-ajuda">
+      <h2>Como usar</h2>
+      <ul>
+        <li>Escreva a gramática com uma linha por variável e as alternativas separadas por <code>|</code>; a primeira variável é o símbolo inicial. Sem espaços, cada caractere é um símbolo (<code>E -> +EE</code>); com espaços, os símbolos são as palavras (<code>F -> ( E ) | id</code>). Use <code>ε</code> para a cadeia vazia. O <code>#</code> marca o fim da entrada.</li>
+        <li>O simulador acrescenta a produção <i>S'</i> → <i>S</i>#, constrói a coleção de estados LR(0) com FECHO e TRANSFERE e monta a tabela SLR(1): <i>e<sub>i</sub></i> desloca (ou transfere, nas colunas das variáveis), <i>r<sub>j</sub></i> reduz pela produção <i>j</i> nos símbolos de FOLLOW e <i>acc</i> aceita. Células com mais de uma ação são conflitos.</li>
+        <li>Na aba <b>Análise</b>, ◀ ▶ acompanham o algoritmo do livro, com a pilha na notação <i>s<sub>i</sub></i>, o símbolo reduzido e a cadeia de entrada; a célula consultada fica destacada na tabela, nos estados e no autômato. Ao aceitar, aparece a derivação mais à direita.</li>
+      </ul>
+    </section>
+  </main>
+  <footer class="pagina-rodape">
+    <a href="../">simtlc</a> · simuladores do livro <a href="https://luizedsilva.github.io/livro-tlc/">Teoria de Linguagens e Compiladores</a>
+  </footer>
+  <script src="../lib/simtlc.js"></script>
+  <script src="../lib/lr.js"></script>
+  <script>
+    const sim = document.getElementById("sim");
+    const api = SimTLC.mount(sim);
+    const box = document.getElementById("exemplos");
+    for (const [id, ex] of Object.entries(SimTLC.lr.EXAMPLES)) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = ex.title;
+      b.addEventListener("click", () => api.setGrammar(ex.text, ex.cadeia));
+      box.append(b, " ");
+    }
+    const p = new URLSearchParams(location.search).get("ex");
+    if (p && SimTLC.lr.EXAMPLES[p]) api.setGrammar(SimTLC.lr.EXAMPLES[p].text, SimTLC.lr.EXAMPLES[p].cadeia);
+  </script>
+</body>
+</html>

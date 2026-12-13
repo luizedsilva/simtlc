@@ -138,6 +138,7 @@
   font-size: 0.85em;
   align-self: center;
 }
+.simtlc [hidden] { display: none !important; }
 .simtlc-svg { width: 100%; height: auto; display: block; }
 .simtlc-svg g.node ellipse,
 .simtlc-svg g.node polygon { transition: fill 0.15s; }
@@ -439,3 +440,32 @@
   .simtlc-at-toplabel { align-self: center; }
   .simtlc-at-toplabel::after { content: " →"; }
 }
+
+/* ---------- LR ---------- */
+.simtlc-lr-summary { margin-bottom: 0.4em; }
+.simtlc-lr-prods { display: flex; flex-wrap: wrap; gap: 0.2em 1.2em; font-size: 0.9em; margin-bottom: 0.25em; }
+.simtlc-lr-conflict-msg { color: var(--simtlc-error); font-weight: 600; }
+.simtlc .simtlc-lr-table td, .simtlc .simtlc-lr-table th { text-align: center; padding: 0.15em 0.5em; white-space: nowrap; }
+.simtlc .simtlc-lr-table th.simtlc-lr-nt, .simtlc .simtlc-lr-table td.simtlc-lr-nt { background: #f6f8fa; }
+.simtlc .simtlc-lr-table td.simtlc-lr-conflict { background: #ffebe9; color: var(--simtlc-error); font-weight: 700; }
+.simtlc .simtlc-lr-table td.simtlc-lr-cur { background: var(--simtlc-on); font-weight: 700; outline: 2px solid var(--simtlc-text); outline-offset: -2px; }
+.simtlc-lr-states { display: grid; grid-template-columns: repeat(auto-fill, minmax(11em, 1fr)); gap: 0.5em; }
+.simtlc-lr-states > p { grid-column: 1 / -1; }
+.simtlc-lr-state { border: 1px solid var(--simtlc-border); border-radius: 6px; padding: 0.3em 0.5em; background: #fff; font-size: 0.88em; }
+.simtlc-lr-state.simtlc-lr-cur { border-color: var(--simtlc-text); box-shadow: 0 0 0 2px var(--simtlc-on); background: #fffbe6; }
+.simtlc-lr-shead { margin-bottom: 0.15em; }
+.simtlc-lr-item { white-space: nowrap; }
+.simtlc-lr-item.simtlc-lr-closure { color: var(--simtlc-muted); }
+.simtlc-lr-item.simtlc-lr-done { font-weight: 700; }
+.simtlc-lr-trans { margin-top: 0.2em; border-top: 1px dashed var(--simtlc-border); padding-top: 0.15em; }
+.simtlc-lr-tracehost { max-height: 22em; overflow: auto; }
+.simtlc .simtlc-lr-trace td { white-space: nowrap; padding: 0.1em 0.5em; }
+.simtlc .simtlc-lr-trace tr { cursor: pointer; }
+.simtlc .simtlc-lr-trace tr.simtlc-selected td { background: #fff8c5; }
+.simtlc .simtlc-lr-trace td.simtlc-lr-err { color: var(--simtlc-error); font-weight: 700; }
+.simtlc-lr-trace sub { font-size: 0.7em; }
+.simtlc-at-msg.simtlc-ok { color: #1a7f37; font-weight: 600; }
+.simtlc-at-msg.simtlc-no { color: var(--simtlc-error); font-weight: 600; }
+.simtlc-lr-deriv { margin-top: 0.5em; }
+.simtlc-lr-dlist { font-size: 0.9em; white-space: pre; overflow-x: auto; padding: 0.3em 0; }
+.simtlc-svg g.simtlc-on path, .simtlc-svg g.simtlc-on polygon:not([fill="none"]) { fill: var(--simtlc-on); }
