@@ -149,6 +149,7 @@
 
 /* teste de cadeia */
 .simtlc-test .simtlc-label { flex: 1 1 10em; }
+.simtlc-label.simtlc-construcao { flex: 0 0 auto; }
 .simtlc-steps { display: inline-flex; gap: 0.25em; }
 .simtlc-tape {
   display: flex;

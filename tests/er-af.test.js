@@ -41,13 +41,14 @@ const CASES = [
 ];
 
 let checked = 0;
-for (const [re, sigma, minStates] of CASES) {
-  const r = E.build(re);
+for (const construction of ["sipser", "thompson"]) for (const [re, sigma, minStates] of CASES) {
+  const r = E.build(re, construction);
+  assert.strictEqual(r.construction, construction);
   const js = toJs(re);
   for (const w of words([...sigma], 7)) {
     const want = js.test(w);
     for (const k of ["nfa", "dfa", "min"]) {
-      assert.strictEqual(E.accepts(r[k], w), want, `${re}: ${k} em "${w}" deveria ${want ? "aceitar" : "rejeitar"}`);
+      assert.strictEqual(E.accepts(r[k], w), want, `${construction}, ${re}: ${k} em "${w}" deveria ${want ? "aceitar" : "rejeitar"}`);
     }
     checked++;
   }
@@ -61,9 +62,33 @@ for (const [re, sigma, minStates] of CASES) {
   }
 }
 
+// Thompson: um único estado final e 2 estados por nó da árvore da expressão
+for (const [re] of CASES) {
+  const nfa = E.build(re, "thompson").nfa;
+  assert.strictEqual(nfa.states.filter((s) => s.final).length, 1, `${re}: Thompson com mais de um final`);
+  assert.strictEqual(nfa.states.find((s) => s.initial).id, 0);
+}
+
+// Thompson para 0*1|0 reproduz o AFN e o AFD do exemplo do livro (figuras 4.17 e 4.18)
+{
+  const t = E.build("0*1|0", "thompson");
+  const arcs = t.nfa.transitions.map((x) => `q${x.from}-${x.symbols.join()}-q${x.to}`).sort();
+  assert.deepStrictEqual(arcs, [
+    "q0-ε-q2", "q0-ε-q4", "q10-0-q11", "q11-ε-q7", "q2-ε-q6", "q3-ε-q1", "q4-0-q5",
+    "q5-ε-q1", "q6-ε-q10", "q6-ε-q7", "q7-ε-q6", "q7-ε-q8", "q8-1-q9", "q9-ε-q3",
+  ].sort());
+  assert.strictEqual(t.nfa.states.find((s) => s.final).id, 1);
+  assert.deepStrictEqual(t.dfa.states.map((s) => s.subset.join(",")),
+    ["0,2,4,6,7,8,10", "1,5,6,7,8,10,11", "1,3,9", "6,7,8,10,11", ""]);
+}
+
+// construção desconhecida: usa Sipser
+assert.strictEqual(E.build("a", "outra").construction, "sipser");
+
 // erros de sintaxe
 for (const bad of ["(a|b", "a|b)", "*a", "a|", "|a", "()", "a\\"]) {
   assert.throws(() => E.build(bad), Error, `"${bad}" deveria dar erro`);
+  assert.throws(() => E.build(bad, "thompson"), Error, `"${bad}" deveria dar erro (Thompson)`);
 }
 
 // escape: \* é o símbolo *
@@ -81,4 +106,4 @@ assert.strictEqual(dead.size, 1);
 assert.ok(!/∅/.test(E.toDot(E.build("ab").dfa, "afd", E.deadStates(E.build("ab").dfa))));
 assert.ok(E.toDot(r.nfa, "afn").startsWith("digraph"));
 
-console.log(`er-af: ${CASES.length} expressões, ${checked} cadeias conferidas, tudo certo.`);
+console.log(`er-af: ${CASES.length} expressões nas duas construções, ${checked} cadeias conferidas, tudo certo.`);

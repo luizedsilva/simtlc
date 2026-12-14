@@ -43,15 +43,20 @@ próprio livro.
 | `arvore/index.html` | Página avulsa da árvore sintática (`?ex=maior`, `repete`, `expressao`, `erro`). |
 | `mt/index.html` | Página avulsa da máquina de Turing (`?ex=0n1n`, `palindromo`, `soma`, `w.w`). |
 | `lib/pagina.css` | Estilo das páginas avulsas. |
-| `er-af/index.html` | Página avulsa do simulador ER → AF (aceita `?er=(a|b)*abb`). |
+| `er-af/index.html` | Página avulsa do simulador ER → AF (aceita `?er=(a|b)*abb&construcao=thompson`). |
 | `tests/` | Testes dos algoritmos (Node). |
 
 ## ER → AF
 
 A partir de uma expressão regular, mostra:
 
-- o **AFN**, pelas construções de Sipser (símbolo, união, concatenação e fecho de
-  Kleene; `+` e `?` como extensões);
+- o **AFN**, pela construção escolhida no seletor **Construção**:
+  - **Sipser** (padrão): cria estados só quando precisa (símbolo, união, concatenação e
+    fecho de Kleene; `+` e `?` como extensões);
+  - **Thompson**, na forma do livro: cada operação cria um novo estado inicial e um novo
+    estado final, e o AFN tem um único estado final. Os estados são numerados pela árvore
+    da expressão, nível a nível; com `0*1|0` saem os estados `q0`…`q11` do exemplo do
+    livro (figuras 4.17 e 4.18);
 - o **AFD**, pela construção dos subconjuntos, com os estados do AFN que formam cada
   estado na tabela de transição;
 - o **AFD mínimo**, pelo algoritmo de pares distinguíveis;
@@ -189,6 +194,7 @@ O texto do elemento é a entrada inicial. Opções do `er-af` (atributos `data-*
 
 | Atributo | Efeito |
 | --- | --- |
+| `data-construcao` | construção do AFN: `sipser` (padrão) ou `thompson` |
 | `data-etapa` | aba aberta de início: `afn` (padrão), `afd`, `min` ou `busca` |
 | `data-cadeia` | cadeia já preenchida em **Testar cadeia** |
 | `data-texto` | texto da busca (`\n` separa as linhas); sem ele, um texto aleatório |

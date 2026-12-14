@@ -10,7 +10,7 @@
 <body>
   <header class="pagina-topo">
     <h1>Expressão regular → autômato finito</h1>
-    <p>AFN pelas construções de Sipser, AFD pela construção dos subconjuntos, AFD mínimo e busca de padrões num texto.</p>
+    <p>AFN pelas construções de Sipser ou de Thompson, AFD pela construção dos subconjuntos, AFD mínimo e busca de padrões num texto.</p>
   </header>
   <main class="pagina-main">
     <p class="pagina-exemplos">Exemplos:
@@ -25,6 +25,7 @@
       <h2>Como usar</h2>
       <ul>
         <li>Digite a expressão e tecle Enter. Os símbolos têm um caractere; <code>|</code> é a união, a concatenação é implícita, e há <code>*</code>, <code>+</code>, <code>?</code> e parênteses. <code>ε</code> é a palavra vazia (botão ε). Um metacaractere precedido de <code>\</code> vale como símbolo.</li>
+        <li>Em <b>Construção</b>, escolha como o AFN é montado. <b>Sipser</b> cria estados só quando precisa: a concatenação liga os finais de um autômato ao início do outro, e os finais originais continuam finais. <b>Thompson</b>, na forma do livro, cria um novo estado inicial e um novo estado final em cada operação, e o AFN tem um único estado final. Com Thompson, <code>0*1|0</code> gera os estados q0 a q11 do exemplo do livro.</li>
         <li>As abas mostram o AFN, o AFD e o AFD mínimo. A tabela de transição de cada um fica sob o diagrama.</li>
         <li>Em <b>Testar cadeia</b>, os botões ◀ ▶ percorrem a cadeia símbolo a símbolo e destacam no diagrama os estados ativos.</li>
         <li>No AFD, o estado de erro (∅) fica oculto, como nas figuras do livro; marque <b>mostrar o estado de erro</b> para vê-lo.</li>
@@ -38,10 +39,13 @@
   <script src="../lib/simtlc.js"></script>
   <script src="../lib/er-af.js"></script>
   <script>
-    // a expressão pode vir no endereço: er-af/?er=(a|b)*abb
+    // a expressão e a construção podem vir no endereço: er-af/?er=(a|b)*abb&construcao=thompson
     const sim = document.getElementById("sim");
-    const er = new URLSearchParams(location.search).get("er");
+    const params = new URLSearchParams(location.search);
+    const er = params.get("er");
     if (er) sim.textContent = er;
+    const construcao = params.get("construcao");
+    if (construcao) sim.dataset.construcao = construcao;
     const api = SimTLC.mount(sim);
     for (const b of document.querySelectorAll("[data-er]")) {
       b.addEventListener("click", () => {
