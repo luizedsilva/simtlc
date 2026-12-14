@@ -135,6 +135,20 @@ for (const [text, n] of [
   assert.match(L.toDot(A), /e9/);
 }
 
+// sentença sem espaços numa gramática escrita com espaços: separada nos terminais
+{
+  const A = L.analyze("S -> a S c\nS -> b");
+  assert.deepStrictEqual(L.tokenize(A.g, "aabcc"), ["a", "a", "b", "c", "c"]);
+  assert.ok(L.parse(A, "aabcc").accepted);
+  assert.ok(L.parse(A, "a a b c c").accepted);
+  assert.ok(!L.parse(A, "aabc").accepted);
+  const r = L.parse(A, "abx");
+  assert.match(r.steps[r.steps.length - 1].note, /“x” não é um terminal/);
+  const B = L.analyze("E -> E + T | T\nT -> T * F | F\nF -> ( E ) | id");
+  assert.deepStrictEqual(L.tokenize(B.g, "id+id*(id)"), ["id", "+", "id", "*", "(", "id", ")"]);
+  assert.ok(L.parse(B, "id+id*(id)").accepted);
+}
+
 // erros
 assert.throws(() => L.analyze("E = a"), /linha 1/);
 assert.throws(() => L.analyze("E -> a#"), /reservado/);
